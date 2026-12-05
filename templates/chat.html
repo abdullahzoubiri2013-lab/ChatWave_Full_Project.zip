@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}محادثة مع {{ other_user.username }} · ChatWave{% endblock %}
+{% block head %}
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  <aside class="sidebar">
+    <a class="back-link" href="{{ url_for('home') }}">→ كل المحادثات</a>
+    <h2>جهات الاتصال</h2>
+    {% for user in users %}
+      <a class="mini-contact {% if user.id == other_user.id %}active{% endif %}" href="{{ url_for('chat', other_user_id=user.id) }}">
+        <span class="avatar small">{{ user.username[0]|upper }}</span>
+        <strong>{{ user.username }}</strong>
+      </a>
+    {% endfor %}
+  </aside>
+
+  <section class="conversation"
+    id="chat-app"
+    data-conversation-id="{{ conversation.id }}"
+    data-current-user-id="{{ current_user.id }}">
+    <header class="conversation-header">
+      <span class="avatar">{{ other_user.username[0]|upper }}</span>
+      <div><h1>{{ other_user.username }}</h1><small class="muted">محادثة خاصة</small></div>
+      <span class="secure-label">● متصل بالمحادثة</span>
+    </header>
+
+    <div class="messages" id="messages">
+      {% for message in messages %}
+        <div class="message-row {% if message.sender_id == current_user.id %}mine{% else %}theirs{% endif %}">
+          <div class="bubble">
+            <div class="message-author">{{ 'أنت' if message.sender_id == current_user.id else other_user.username }}</div>
+            <div class="message-body">{{ message.body }}</div>
+            <time>{{ message.created_at.strftime('%H:%M') }}</time>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <form class="composer" id="message-form">
+      <input id="message-input" maxlength="2000" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+      <button class="send-btn" type="submit" aria-label="إرسال">➤</button>
+    </form>
+    <div class="socket-status" id="socket-status">جارٍ الاتصال...</div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

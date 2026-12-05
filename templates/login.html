@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}تسجيل الدخول · ChatWave{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="auth-logo">✉</div>
+  <h1>مرحباً بعودتك</h1>
+  <p class="muted">سجّل الدخول للمتابعة إلى محادثاتك.</p>
+  <form method="post" class="auth-form">
+    <label>اسم المستخدم</label>
+    <input name="username" minlength="3" maxlength="24" autocomplete="username" required>
+    <label>كلمة المرور</label>
+    <input type="password" name="password" autocomplete="current-password" required>
+    <button class="primary-btn" type="submit">تسجيل الدخول</button>
+  </form>
+  <p class="auth-switch">ليس لديك حساب؟ <a href="{{ url_for('register') }}">أنشئ حساباً</a></p>
+</section>
+{% endblock %}

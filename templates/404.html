@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}الصفحة غير موجودة{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>404</h1>
+  <p>الصفحة التي تبحث عنها غير موجودة.</p>
+  <a class="primary-btn button-link" href="{{ url_for('home') }}">العودة للرئيسية</a>
+</section>
+{% endblock %}

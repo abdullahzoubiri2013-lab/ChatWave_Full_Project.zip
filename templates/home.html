@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}المحادثات · ChatWave{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <section class="welcome-panel">
+    <span class="eyebrow">مساحة مراسلتك</span>
+    <h1>أهلاً {{ current_user.username }} 👋</h1>
+    <p>اختر مستخدماً من القائمة لبدء محادثة خاصة.</p>
+  </section>
+  <section class="contacts-panel">
+    <div class="section-heading">
+      <div><h2>جهات الاتصال</h2><p class="muted">المستخدمون المسجلون في التطبيق</p></div>
+      <span class="count">{{ users|length }}</span>
+    </div>
+    {% if users %}
+      <div class="contact-list">
+        {% for user in users %}
+          <a class="contact-row" href="{{ url_for('chat', other_user_id=user.id) }}">
+            <span class="avatar">{{ user.username[0]|upper }}</span>
+            <span class="contact-info"><strong>{{ user.username }}</strong><small>ابدأ محادثة خاصة</small></span>
+            <span class="contact-arrow">←</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">＋</div>
+        <h3>لا يوجد مستخدمون آخرون بعد</h3>
+        <p>افتح التطبيق في متصفح آخر وأنشئ حساباً ثانياً لتجربة المحادثة.</p>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
